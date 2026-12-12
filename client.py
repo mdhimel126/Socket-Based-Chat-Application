@@ -20,7 +20,7 @@ def receive_message(client_socket):
             our_checksum=sum(received_msg.encode('utf-8'))%256
 
             if our_checksum == received_checksum:
-                print(f"\n Friend:{received_msg}")
+                print(f"\n {received_msg}")
             else:
                 print("\n Checksum mismatch")
 
@@ -34,6 +34,9 @@ def main():
 
     welcome_message=client_socket.recv(1024).decode('utf-8')
     print(f"Message From server {welcome_message}")
+
+    username=input("UserName: ")
+    client_socket.send(username.encode('utf-8'))
 
 
     receive_thread=threading.Thread(target=receive_message, args=(client_socket,))
